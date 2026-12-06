@@ -1,69 +1,119 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+   <>
+   <main className="relative flex flex-1 items-center overflow-hidden bg-(--bg-primary)">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-8 md:py-20 lg:grid-cols-12 lg:px-12">
+        {/* Left Editorial Copy */}
+        <section
+          aria-labelledby="hero-heading"
+          className="z-10 flex flex-col items-start lg:col-span-7"
+        >
+          <h1
+            id="hero-heading"
+            className="text-5xl font-normal leading-[1.02] tracking-tight text-(--text-primary) sm:text-7xl lg:text-[5.5rem]"
+            style={{ fontFamily: "var(--font-serif)" }}
+          >
+            Human <br />
+            stories &amp; ideas
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-6 max-w-md text-lg font-normal leading-relaxed text-(--text-primary) sm:text-xl">
+            A place to read, write, and deepen your understanding
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <div className="mt-10">
+            <Link
+              href="/blogs"
+              className="inline-flex items-center justify-center rounded-full bg-(--btn-primary-bg) px-9 py-3 text-base font-medium text-(--text-inverse) transition-colors hover:bg-(--btn-primary-hover)"
+            >
+              Start reading
+            </Link>
+          </div>
+        </section>
+
+        {/* Right Editorial Artwork (Medium-inspired geometric & botanical SVG) */}
+        <aside
+          aria-hidden="true"
+          className="relative flex items-center justify-center lg:col-span-5 lg:justify-end"
+        >
+          <svg
+            viewBox="0 0 420 460"
+            className="h-auto w-full max-w-85 sm:max-w-100 lg:max-w-110"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            {/* Top Green Botanical Flower */}
+            <g transform="translate(170, 90)">
+              <circle cx="0" cy="-42" r="34" fill="var(--accent-green)" />
+              <circle cx="40" cy="-13" r="34" fill="var(--accent-green)" />
+              <circle cx="25" cy="34" r="34" fill="var(--accent-green)" />
+              <circle cx="-25" cy="34" r="34" fill="var(--accent-green)" />
+              <circle cx="-40" cy="-13" r="34" fill="var(--accent-green)" />
+              <circle cx="0" cy="0" r="16" fill="var(--bg-primary)" />
+            </g>
+
+            {/* Geometric Drafting Lines */}
+            <line
+              x1="265"
+              y1="30"
+              x2="410"
+              y2="175"
+              stroke="var(--text-primary)"
+              strokeWidth="1"
+              strokeOpacity="0.6"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <line
+              x1="330"
+              y1="20"
+              x2="330"
+              y2="210"
+              stroke="var(--text-primary)"
+              strokeWidth="1"
+              strokeOpacity="0.6"
+            />
+            <path
+              d="M270 145 A 85 85 0 0 1 405 110"
+              stroke="var(--text-primary)"
+              strokeWidth="1"
+              strokeDasharray="4 4"
+            />
+
+            {/* Bottom Right Green Canvas Block */}
+            <rect
+              x="195"
+              y="225"
+              width="225"
+              height="225"
+              fill="var(--accent-green-dark)"
+            />
+
+            {/* Silhouette Hand & Stylus */}
+            <path
+              d="M150 385 C175 365, 215 340, 255 335 L315 320 C330 317, 342 328, 335 340 L290 365 L345 362 C358 362, 362 376, 348 382 L288 395 L330 400 C342 402, 342 415, 328 418 L265 422 C230 425, 195 435, 165 450 Z"
+              fill="var(--bg-primary)"
+            />
+            {/* Pen / Stylus */}
+            <line
+              x1="255"
+              y1="355"
+              x2="385"
+              y2="295"
+              stroke="var(--bg-primary)"
+              strokeWidth="8"
+              strokeLinecap="round"
+            />
+
+            {/* Decorative Sparkles */}
+            <circle cx="145" cy="260" r="2.5" fill="var(--text-primary)" />
+            <circle cx="168" cy="315" r="2" fill="var(--text-primary)" />
+            <circle cx="365" cy="260" r="3" fill="var(--text-primary)" />
+            <circle cx="385" cy="395" r="2.5" fill="var(--text-primary)" />
+          </svg>
+        </aside>
+      </div>
+    </main>
+   </>
   );
 }
